@@ -1,38 +1,15 @@
 ---
 name: image-edit
-description: Edit an existing image with deterministic pixel operations via image_edit — rotate, flip, crop (free/ratio/circle), resize, compress/format-convert, adjust brightness/saturation/contrast, sharpen, blur, mosaic, rounded corners, negate, overlay, and image watermark. Use when the user asks to 裁剪/旋转/翻转/缩放/压缩/打码/马赛克/加水印/叠图/圆角/调亮/调暗/锐化/模糊 an existing image, convert format, or hit a file-size limit. For AI re-creation, restyle, or adding text, use image-creation instead.
-allowed-tools:
-  - image_edit
-  - probe_image_metadata
+description: Apply deterministic crop, resize, compression, rotation, mosaic or watermark operations to a selected existing image in AiToEarn. 用于已有图片的裁剪、压缩、打码和水印。
 ---
 
-# Image Edit
+# 已有图片处理
 
-Edit an existing image with `image_edit` — a local, deterministic pixel pipeline. No AI model and no credits for `image_edit` itself; the auxiliary `probe_image_metadata` call is billed per use. The result is pixel-exact and repeatable.
+先遵循[连接与数据范围](../aitoearn/references/mcp-connector.md)。只对用户选定的已有图片做固定像素操作。超出下表范围时说明限制，不更换处理方式。水印和叠图只能使用用户指定的已有图片。
 
-This is **fine-grained image editing**: unlike AI re-creation (`image-creation`), every operation is pixel-exact. Precision is the premise — free-crop regions, mosaic areas, watermark/overlay positions, and drawn shapes are source-image pixel coordinates, so always work from the real dimensions returned by `probe_image_metadata`, never from guesses.
-
-## Tool
-
-- `image_edit`: one call per image. Pass `url` (source image) plus `operations`, an ordered array of 1–20 operations applied in sequence.
-- `probe_image_metadata` (auxiliary): read the source image's real width/height, format, and size with `info_type=metadata` (default). When transparency matters, use `info_type=alpha`; it also returns width/height/format, so do not call metadata first unless size is also required. Each probe is billed; do not call it again for the same URL.
-- Output: `url` (edited image), `width`, `height`, `format`, `sizeBytes`.
-- `compress` must be the **last** operation (it is the export step).
-- Operations that introduce transparency (circle crop, rounded corners) output PNG with alpha.
-
-Do not call other image CLIs, local scripts, or external image APIs.
-
-## When to use
-
-- Deterministic edits that must not alter content: crop to a ratio, resize for a platform, compress under a size limit, convert format
-- 加水印 (logo), 叠图 (composite another image), 打码 (mosaic a region), 圆角, rotate/flip
-- Adjust brightness/contrast/saturation, sharpen, blur, negate
-
-## When not to use
-
-- To restyle content, remove objects, generate variants, or add text or text watermarks, follow the [image creation workflow](../image-creation/SKILL.md).
-- Background removal → not supported here; prompt a chroma-key background per `image-creation`, then (future) key it out
-- The source is not an image URL the tool can download
+1. 核对源图片、操作及交付格式。需要像素坐标时优先复用已知尺寸。仅当确有必要且已确认费用时，调用一次 `probe_image_metadata`。透明度检查使用 `info_type=alpha`，普通尺寸检查用 `metadata`。
+2. 通过 `image_edit` 传入 `url` 和 1 至 20 项 `operations`。按用户要求排序，考虑每步对坐标的影响。区域不明确时询问，不猜测打码位置。压缩和格式转换 `compress` 放在最后。需要透明背景的圆形裁剪或圆角使用 PNG。
+3. 核实返回的 `width`、`height`、`format`、`sizeBytes`，交付结果链接和关键参数。无法核实目标体积时说明情况。失败不自动重新执行，不覆盖原图，不附带发布。
 
 ## Operations quick reference
 
@@ -55,41 +32,13 @@ Do not call other image CLIs, local scripts, or external image APIs.
 
 `position` is a 9-grid value: `top-left` … `center` … `bottom-right`.
 
-## Workflow
+## Example
 
-1. Get the source image URL (user attachment, media library, or a previous generation result).
-2. Call `probe_image_metadata` for the source dimensions (`info_type=metadata`; use `info_type=alpha` when transparency matters). Pixel-exact coordinates are the premise of fine-grained editing: free-crop regions, mosaic areas, and watermark/overlay placement must be computed from the real width/height — never guessed.
-3. Decompose the request into ordered operations. Prefer one call with all steps over many calls; each call re-downloads and re-uploads.
-   - Geometry first (crop → resize → rotate), then color (adjust/sharpen/blur), then composition (overlay/watermark), `compress` last.
-4. Pick sensible defaults without asking: `compress` quality 80; watermark `margin` ≈ 2% of the shorter side; mosaic `pixelSize` ≈ image width / 30; blur sigma 2–8 for background softening.
-5. Call `image_edit` once with the full pipeline.
-6. Verify the output (`width`/`height`/`format`/`sizeBytes` match the request, e.g. size limit honored).
-7. Iterate by re-running the whole pipeline from the original URL with adjusted params — do not chain edits on the edited output (avoids compounding loss).
-8. Write the returned `url` verbatim in your reply (omitting the URL is a failed delivery), and report the final params.
-
-## Recipes
+将已有图片裁成 16:9，并压缩到 2 MB 以内时，可使用以下操作数组。
 
 ```json
-// 裁成 16:9 再加右下角 logo，最后压到 2MB 内
-{ "url": "…", "operations": [
+[
   { "operation": "crop", "mode": "ratio", "ratio": "16:9" },
-  { "operation": "watermark", "image": { "url": "…", "scale": 0.2 }, "position": "bottom-right", "margin": 20, "opacity": 0.9 },
   { "operation": "compress", "format": "jpeg", "targetMaxBytes": 2000000 }
-] }
-
-// 圆形头像（png 透明底）
-{ "url": "…", "operations": [
-  { "operation": "crop", "mode": "circle" }
-] }
-
-// 指定区域打码
-{ "url": "…", "operations": [
-  { "operation": "mosaic", "region": { "x": 120, "y": 80, "width": 200, "height": 100 }, "pixelSize": 12 }
-] }
+]
 ```
-
-## Errors
-
-- 下载失败 / 超过 20MB → check the URL is a publicly readable image
-- 无法压缩到目标体积 → raise `targetMaxBytes`, drop `format` conversion, or accept lower quality
-- 区域越界 → coordinates are source-image pixels; call `probe_image_metadata` first to get dimensions

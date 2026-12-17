@@ -1,25 +1,30 @@
 {
   "name": "aitoearn",
   "displayName": "AiToEarn",
-  "version": "0.0.6",
-  "description": "AiToEarn 全域内容运营助手：创作、生成、剪辑、配音、多平台一键分发与变现规划。When the user wants to create or publish content, generate/edit images or videos, transcribe audio, or plan content monetization.",
+  "version": "0.1.0",
+  "description": "Draft social posts, prepare existing media, and publish or schedule posts on connected AiToEarn accounts after reviewing the final copy.",
   "author": {
     "name": "AiToEarn",
-    "url": "https://aitoearn.cn"
+    "email": "support@aitoearn.ai",
+    "url": "https://aitoearn.ai"
   },
-  "icon": "./skills/aitoearn/assets/icon.png",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://github.com/yikart/claude-plugin-aitoearn#readme",
+  "supportUrl": "https://github.com/yikart/claude-plugin-aitoearn#support",
   "privacyPolicyUrl": "https://aitoearn.ai/en/websit/privacy-policy",
-  "homepage": "https://aitoearn.cn",
+  "termsOfServiceUrl": "https://aitoearn.ai/en/websit/terms-of-service",
+  "homepage": "https://aitoearn.ai",
+  "repository": "https://github.com/yikart/claude-plugin-aitoearn",
   "license": "Proprietary",
   "keywords": [
     "aitoearn",
-    "content",
-    "publish",
-    "video",
-    "image",
-    "monetization",
-    "短视频",
+    "social-media",
+    "drafts",
+    "scheduling",
+    "publishing",
+    "subtitles",
+    "草稿",
     "发布",
-    "变现"
+    "排期"
   ]
 }
