@@ -1,8 +1,8 @@
 {
   "mcpServers": {
-    "aitoearn-cn": {
+    "aitoearn": {
       "type": "http",
-      "url": "https://aitoearn.cn/api/ai/agent/mcp"
+      "url": "https://aitoearn.ai/api/ai/agent/mcp"
     }
   }
 }
