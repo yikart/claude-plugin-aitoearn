@@ -1,8 +1,8 @@
 {
   "name": "aitoearn",
   "displayName": "AiToEarn",
-  "version": "0.1.1",
-  "description": "Draft social posts, prepare existing media, and review posts before publishing or scheduling them on accounts connected to AiToEarn International (aitoearn.ai).",
+  "version": "0.1.2",
+  "description": "Draft and schedule posts on AiToEarn International. AI models run by Volcengine (ByteDance) answer media questions and transcribe speech for subtitles.",
   "author": {
     "name": "AiToEarn",
     "email": "support@aitoearn.ai",

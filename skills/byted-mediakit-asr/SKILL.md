@@ -5,6 +5,8 @@ description: Extract speech subtitles and format verified timestamps as SRT or V
 
 # 字幕识别
 
+提交前告知用户以下数据用途及预估费用。AiToEarn 会把所选音视频的访问地址及识别设置交给火山引擎（ByteDance）AI MediaKit。该服务运行的 AI 语音识别模型会读取素材并生成带时间戳的转写文本，Claude 负责展示或转换字幕格式。待用户确认后再发送。
+
 先按[连接与数据范围](../aitoearn/references/mcp-connector.md)核实站点、素材使用许可和计费确认。只处理用户指定的媒体。已有匹配结果时优先复用。
 
 1. 核实素材、语言和所需格式。仅在 `asr_subtitles` 当前 schema 明确接受输入类型时提交。若工具只接受视频而用户提供的是音频，说明限制并停止。

@@ -1,5 +1,7 @@
 # AiToEarn
 
+**Who writes the answer?** Claude drafts your posts. When you request media analysis or subtitle extraction, AiToEarn sends that request to other AI models run by **Volcengine (ByteDance)**. Those models write the answers to media questions and produce the subtitle transcripts that Claude presents to you.
+
 Draft a post in Claude, adapt it for different audiences, then review the exact copy and timing before publishing through AiToEarn. You can write and check a draft or plan a calendar in the conversation without granting account access. Saving to your library, processing media and publishing require a connected AiToEarn account.
 
 [中文说明](#中文说明) · [Setup](#setup) · [Data and permissions](#data-and-permissions) · [Support](#support)
@@ -36,7 +38,9 @@ To check access, ask Claude to list the publishing channels. An empty list does 
 The package contains five skills, their reference notes, an icon and a remote MCP connection. It includes no executable scripts or background jobs. The skills describe the workflows above. The connected service may expose additional tools in Claude.
 
 - **Account queries** request relevant platform rules, account status, drafts, media metadata or publishing records from aitoearn.ai.
-- **Media processing** sends the selected media reference, requested operation and relevant question or settings to AiToEarn. Its processing services may retrieve the referenced media. Some operations cost credits. Review the estimate before confirming.
+- **Media analysis** (`media_understanding`) sends your question and a reference to the selected image, audio, video or extracted frames through AiToEarn to Volcengine AI MediaKit. Its AI models analyze the media and write the descriptions and answers returned by this tool.
+- **Subtitle extraction** (`asr_subtitles`) sends a reference to the selected recording and the requested transcription settings through AiToEarn to Volcengine AI MediaKit. Its speech recognition models transcribe the audio and return timed text. Claude can format that text as SRT or VTT.
+- **Media access** allows processing services to retrieve the selected media. For operations such as cropping or compression, AiToEarn receives the image reference and your editing settings. Review any credit estimate before confirming.
 - **Saving and publishing** send the selected account or draft group, final text, media references and applicable scheduling details to AiToEarn. Publishing also shares the post with the selected social platform and its audience.
 - **Storage** follows the services you use. The plugin has no separate database. Claude handles your conversation under your Claude settings. Saved drafts, processed assets and publishing records may remain in AiToEarn. See the [AiToEarn privacy policy](https://aitoearn.ai/en/websit/privacy-policy) and [terms of service](https://aitoearn.ai/en/websit/terms-of-service).
 
@@ -47,6 +51,8 @@ If authorization expires, reconnect to aitoearn.ai. If a channel lacks server-si
 For product or security concerns, email [support@aitoearn.ai](mailto:support@aitoearn.ai). For privacy questions, email [privacy@aitoearn.ai](mailto:privacy@aitoearn.ai). Include the site, failed step and redacted error. Leave out credentials and private media links.
 
 ## 中文说明
+
+**哪些内容由其他 AI 模型生成？** 社交文案由 Claude 起草。请求媒体分析或字幕识别时，AiToEarn 会将相关请求转交给**火山引擎（ByteDance）通过 AI MediaKit 运行的 AI 模型**。媒体分析会发送所选素材或抽取帧的访问地址和你的问题，由这些模型生成内容描述和回答。字幕识别会发送音视频地址及识别设置，由语音识别模型生成带时间戳的转写文本。Claude 展示这些结果，也可以将转写文本整理成 SRT 或 VTT 字幕。
 
 本插件只连接 **AiToEarn 国际站（aitoearn.ai）**。在 Claude 中起草文案、核对事实和拟定发布日历，无需登录。聊天草稿不会自动保存或发布。要保存到草稿箱、处理已有素材、查询账号或发布帖子，请先在宿主中核实国际站连接并完成 OAuth 授权。详见[本地加载与验证](安装提示词.md)。
 
