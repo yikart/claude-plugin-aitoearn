@@ -24,7 +24,7 @@ description: Apply deterministic crop, resize, compression, rotation, mosaic or 
 | `sharpen` | `strength`: light/medium/strong | — |
 | `blur` | `sigma` (0.3–100, higher = blurrier) | — |
 | `mosaic` | `region` (default whole image), `pixelSize` (2–200) | — |
-| `watermark` | `image.url` (+`width` or `scale`), `position` (9-grid), `margin`, `opacity`, `tile{spacingX,spacingY,rotate}` | bottom-right, opacity 1 |
+| `watermark` | `url` inside `image` (with `width` or `scale`), `position` (9-grid), `margin`, `opacity`, `tile{spacingX,spacingY,rotate}` | bottom-right, opacity 1 |
 | `overlay` | `url`, `position`/`margin`, `width`/`scale`, `opacity` | center |
 | `draw` | `shapes`: rects (radius, fill), ellipses, lines, points, arrows — each with `color`/`lineWidth` | red, 4px line |
 | `rounded-corners` | `radius` (px) | — |

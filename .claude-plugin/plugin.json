@@ -1,7 +1,7 @@
 {
   "name": "aitoearn",
   "displayName": "AiToEarn",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Draft and schedule posts on AiToEarn International. AI models run by Volcengine (ByteDance) answer media questions and transcribe speech for subtitles.",
   "author": {
     "name": "AiToEarn",

@@ -16,7 +16,7 @@ license: Proprietary
 
 ## 账号操作
 
-- 账号操作仅支持 AiToEarn 国际站（`aitoearn.ai`）。先按[连接与数据范围](references/mcp-connector.md)核实国际站连接和 OAuth 授权。仅使用以下流程列出的工具。连接中新出现的其他工具不自动纳入技能。
+- 账号操作仅支持 AiToEarn 国际站。先按[连接与数据范围](references/mcp-connector.md)核实国际站连接和 OAuth 授权。仅使用以下流程列出的工具。连接中新出现的其他工具不自动纳入技能。
 - 查询渠道、账号、发布记录，查找已有素材或读写草稿时，按[账号与草稿流程](references/mcp-workflows.md)操作。
 - 对外发布、定时、改期或取消时，先读[发布指南](../channel-publish/SKILL.md)，展示预览并取得确认。保存草稿与发布需要分别授权。
 - 对已有图片做裁剪、压缩、打码等固定操作时，按[图片处理](../image-edit/SKILL.md)执行。
